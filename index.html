@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TriageMX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="app-shell home-shell">
+  <main class="phone-frame">
+    <section class="hero-card">
+      <div class="hero-badge">Salud digital para Mexico</div>
+      <p class="hero-kicker">Pre-triage local y rapido</p>
+      <h1>TriageMX</h1>
+      <p class="hero-copy">Orientacion rapida para saber que tan urgente puede ser tu situacion.</p>
+
+      <div class="hero-illustration" aria-hidden="true">
+        <span>🩺</span>
+        <span>💙</span>
+        <span>📋</span>
+      </div>
+
+      <div class="action-stack">
+        <a class="button button-primary disabled-link" data-requires-consent="true" href="registro.html?modo=login" aria-disabled="true">Iniciar sesion</a>
+        <a class="button button-secondary disabled-link" data-requires-consent="true" href="formulario.html?modo=invitado" aria-disabled="true">Continuar como invitado</a>
+      </div>
+
+      <label class="consent-card">
+        <input id="termsCheckbox" type="checkbox">
+        <span>Acepto los terminos, politicas de uso y entiendo que TriageMX no sustituye a un medico, no diagnostica y solo da sugerencias orientativas bajo mi responsabilidad.</span>
+      </label>
+      <div class="micro-note">
+        Debes aceptar este aviso para continuar con cuenta o como invitado.
+      </div>
+    </section>
+
+    <section class="info-card">
+      <div class="pill-row">
+        <span class="pill pill-orange">Naranja</span>
+        <span class="pill pill-yellow">Amarillo</span>
+        <span class="pill pill-green">Verde</span>
+        <span class="pill pill-blue">Azul</span>
+      </div>
+      <h2>Como funciona</h2>
+      <p>Responde unas preguntas simples, recibe una orientacion por nivel de urgencia y genera un QR con tu resumen medico.</p>
+    </section>
+
+    <footer class="disclaimer">
+      Esta herramienta no sustituye una consulta medica profesional, no emite diagnosticos y solo ofrece sugerencias orientativas. Cada persona es responsable del uso que haga de esta informacion y de buscar atencion medica cuando la necesite.
+    </footer>
+  </main>
+  <script>
+    const termsCheckbox = document.getElementById("termsCheckbox");
+    const gatedLinks = document.querySelectorAll('[data-requires-consent="true"]');
+
+    function syncConsentState() {
+      gatedLinks.forEach((link) => {
+        const disabled = !termsCheckbox.checked;
+        link.classList.toggle("disabled-link", disabled);
+        link.setAttribute("aria-disabled", String(disabled));
+      });
+    }
+
+    gatedLinks.forEach((link) => {
+      link.addEventListener("click", (event) => {
+        if (!termsCheckbox.checked) event.preventDefault();
+      });
+    });
+
+    termsCheckbox.addEventListener("change", syncConsentState);
+    syncConsentState();
+  </script>
+</body>
+</html>

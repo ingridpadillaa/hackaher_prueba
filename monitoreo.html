@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitoreo | TriageMX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="app-shell">
+  <main class="phone-frame">
+    <header class="topbar">
+      <a class="back-link" href="resultado.html">← Resultado</a>
+      <span class="topbar-tag">Monitoreo</span>
+    </header>
+
+    <section class="page-header">
+      <p class="section-label">Seguimiento</p>
+      <h1>Como te sientes ahora?</h1>
+      <p>Registra tu evolucion para llevar un historial simple en este dispositivo.</p>
+    </section>
+
+    <section class="card monitor-card">
+      <div class="mood-grid">
+        <button class="mood-button" data-estado="Mejor">😀<span>Mejor</span></button>
+        <button class="mood-button" data-estado="Igual">😐<span>Igual</span></button>
+        <button class="mood-button" data-estado="Peor">😟<span>Peor</span></button>
+        <button class="mood-button alert" data-estado="Mucho peor">🚨<span>Mucho peor</span></button>
+      </div>
+      <div id="monitorMensaje" class="monitor-message hidden"></div>
+    </section>
+
+    <section class="card history-card">
+      <div class="section-heading">
+        <h2>Historial reciente</h2>
+      </div>
+      <div id="monitorHistorial" class="history-list"></div>
+    </section>
+
+    <footer class="disclaimer">
+      Esta herramienta no sustituye una consulta medica profesional, no emite diagnosticos y solo ofrece sugerencias orientativas. Cada persona es responsable del uso que haga de esta informacion y de buscar atencion medica cuando la necesite.
+    </footer>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/monitoreo.js"></script>
+</body>
+</html>

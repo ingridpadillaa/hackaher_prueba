@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resultado | TriageMX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="app-shell">
+  <main class="phone-frame">
+    <header class="topbar">
+      <a class="back-link" href="formulario.html">← Volver</a>
+      <span class="topbar-tag">Resultado</span>
+    </header>
+
+    <section class="page-header">
+      <p class="section-label">Paso 3</p>
+      <h1>Tu orientacion actual</h1>
+      <p>Este resultado no es un diagnostico. Solo te ayuda a priorizar la atencion segun lo reportado.</p>
+    </section>
+
+    <section id="resultadoCard" class="card result-card">
+      <div class="status-dot"></div>
+      <p id="resultadoNivel" class="result-level"></p>
+      <h2 id="resultadoTitulo"></h2>
+      <p id="resultadoTexto" class="result-copy"></p>
+      <div class="reason-box">
+        <strong>Por que se sugirio este nivel</strong>
+        <p id="resultadoMotivo"></p>
+      </div>
+      <p id="resultadoFecha" class="result-time"></p>
+      <div id="resultadoAcciones" class="action-stack"></div>
+    </section>
+
+    <footer class="disclaimer">
+      Esta herramienta no sustituye una consulta medica profesional, no emite diagnosticos y solo ofrece sugerencias orientativas. Cada persona es responsable del uso que haga de esta informacion y de buscar atencion medica cuando la necesite.
+    </footer>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script>
+    const resultado = StorageAPI.get("resultadoTriage");
+    const card = document.getElementById("resultadoCard");
+    const acciones = document.getElementById("resultadoAcciones");
+
+    function createLinkButton(text, href, className) {
+      const link = document.createElement("a");
+      link.className = `button ${className}`;
+      link.href = href;
+      link.textContent = text;
+      return link;
+    }
+
+    function createExternalButton(text, href, className) {
+      const link = document.createElement("a");
+      link.className = `button ${className}`;
+      link.href = href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = text;
+      return link;
+    }
+
+    if (!resultado) {
+      window.location.href = "formulario.html";
+    } else {
+      card.classList.add(`result-${resultado.color}`);
+      document.getElementById("resultadoNivel").textContent = resultado.nivel;
+      document.getElementById("resultadoTitulo").textContent = resultado.titulo;
+      document.getElementById("resultadoTexto").textContent = resultado.recomendacion;
+      document.getElementById("resultadoMotivo").textContent = resultado.motivo;
+      document.getElementById("resultadoFecha").textContent = `Actualizado: ${resultado.fechaHora}`;
+
+      if (resultado.color === "naranja") {
+        acciones.append(
+          createExternalButton("Ver hospitales cercanos", "https://www.google.com/maps/search/hospitales+cercanos/", "button-primary"),
+          createExternalButton("Llamar al 911", "tel:911", "button-danger"),
+          createLinkButton("Generar QR medico", "qr.html", "button-secondary")
+        );
+      } else if (resultado.color === "amarillo") {
+        acciones.append(
+          createExternalButton("Ver clinicas cercanas", "https://www.google.com/maps/search/clinicas+cercanas/", "button-primary"),
+          createLinkButton("Generar QR medico", "qr.html", "button-secondary"),
+          createLinkButton("Activar monitoreo", "monitoreo.html", "button-ghost")
+        );
+      } else if (resultado.color === "verde") {
+        acciones.append(
+          createLinkButton("Activar monitoreo", "monitoreo.html", "button-primary"),
+          createLinkButton("Generar QR medico", "qr.html", "button-secondary")
+        );
+      } else {
+        acciones.append(
+          createLinkButton("Seguir monitoreo", "monitoreo.html", "button-primary"),
+          createLinkButton("Generar QR medico", "qr.html", "button-secondary")
+        );
+      }
+    }
+  </script>
+</body>
+</html>

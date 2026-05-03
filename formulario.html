@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Triage | TriageMX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="app-shell">
+  <main class="phone-frame">
+    <header class="topbar">
+      <a class="back-link" href="index.html">← Inicio</a>
+      <span class="topbar-tag">Triage</span>
+    </header>
+
+    <section class="page-header">
+      <p class="section-label">Paso 2</p>
+      <h1>Cuentanos que sientes</h1>
+      <p>Usa respuestas simples. Con esto te orientamos sobre el nivel de prioridad de tu atencion.</p>
+    </section>
+
+    <section class="card helper-card">
+      <strong>Formulario de sintomas</strong>
+      <p>Responde con calma. Esta parte solo recopila tu estado actual para orientar la prioridad.</p>
+    </section>
+
+
+    <form id="triageForm" class="form-flow">
+      <section class="card question-card">
+        <label class="field">
+          <span>Sintoma principal</span>
+          <select name="sintomaPrincipal" required>
+            <option value="">Selecciona una opcion</option>
+            <option>Dolor de pecho</option>
+            <option>Dificultad para respirar</option>
+            <option>Fiebre</option>
+            <option>Dolor abdominal</option>
+            <option>Dolor de cabeza</option>
+            <option>Mareo o desmayo</option>
+            <option>Herida o sangrado</option>
+            <option>Vomito o diarrea</option>
+            <option>Tos o gripe</option>
+            <option>Ansiedad o crisis emocional</option>
+            <option>Golpe o trauma</option>
+            <option>Otro</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="card question-card">
+        <label class="field">
+          <span>Cuando comenzo?</span>
+          <select name="inicio" required>
+            <option value="">Selecciona una opcion</option>
+            <option>Menos de 1 hora</option>
+            <option>Hoy</option>
+            <option>1-3 dias</option>
+            <option>Mas de 3 dias</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="card question-card">
+        <label class="field">
+          <span>Intensidad del malestar</span>
+          <input class="triage-range" type="range" name="intensidad" min="1" max="10" value="5">
+          <div class="range-output">
+            <strong id="intensidadValor">5</strong>
+            <span>de 10</span>
+          </div>
+        </label>
+      </section>
+
+      <section class="card question-card">
+        <label class="field">
+          <span>Evolucion</span>
+          <select name="evolucion" required>
+            <option value="">Selecciona una opcion</option>
+            <option>Mejorando</option>
+            <option>Igual</option>
+            <option>Empeorando</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="card question-card">
+        <label class="field">
+          <span>Puedes caminar o hablar normalmente?</span>
+          <select name="funcionalidad" required>
+            <option value="">Selecciona una opcion</option>
+            <option>Si</option>
+            <option>Con dificultad</option>
+            <option>No</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="card question-card">
+        <fieldset class="field-group">
+          <legend>Signos de alarma</legend>
+          <div class="choice-list">
+            <label class="choice-tile"><input type="checkbox" name="signosAlarma" value="No puedo respirar o me falta el aire en reposo">No puedo respirar o me falta el aire en reposo</label>
+            <label class="choice-tile"><input type="checkbox" name="signosAlarma" value="Dolor fuerte en el pecho">Dolor fuerte en el pecho</label>
+            <label class="choice-tile"><input type="checkbox" name="signosAlarma" value="Perdida de conocimiento">Perdida de conocimiento</label>
+            <label class="choice-tile"><input type="checkbox" name="signosAlarma" value="Convulsiones">Convulsiones</label>
+            <label class="choice-tile"><input type="checkbox" name="signosAlarma" value="Sangrado abundante">Sangrado abundante</label>
+            <label class="choice-tile"><input type="checkbox" name="signosAlarma" value="Confusion o dificultad para hablar">Confusion o dificultad para hablar</label>
+            <label class="choice-tile"><input type="checkbox" name="signosAlarma" value="Debilidad en un lado del cuerpo">Debilidad en un lado del cuerpo</label>
+            <label class="choice-tile"><input type="checkbox" name="signosAlarma" value="Labios o piel azul/morada">Labios o piel azul/morada</label>
+            <label class="choice-tile"><input type="checkbox" name="signosAlarma" value="Dolor subito e intenso">Dolor subito e intenso</label>
+            <label class="choice-tile"><input type="checkbox" name="signosAlarma" value="Ninguno">Ninguno</label>
+          </div>
+        </fieldset>
+      </section>
+
+      <section class="card question-card">
+        <fieldset class="field-group">
+          <legend>Signos adicionales</legend>
+          <div class="choice-list">
+            <label class="choice-tile"><input type="checkbox" name="signosAdicionales" value="Fiebre mayor a 39C">Fiebre mayor a 39C</label>
+            <label class="choice-tile"><input type="checkbox" name="signosAdicionales" value="Vomito persistente">Vomito persistente</label>
+            <label class="choice-tile"><input type="checkbox" name="signosAdicionales" value="Diarrea con signos de deshidratacion">Diarrea con signos de deshidratacion</label>
+            <label class="choice-tile"><input type="checkbox" name="signosAdicionales" value="Trauma reciente">Trauma reciente</label>
+            <label class="choice-tile"><input type="checkbox" name="signosAdicionales" value="Dolor que no cede con reposo">Dolor que no cede con reposo</label>
+            <label class="choice-tile"><input type="checkbox" name="signosAdicionales" value="Ninguno">Ninguno</label>
+          </div>
+        </fieldset>
+      </section>
+
+      <button class="button button-primary button-block" type="submit">Ver resultado</button>
+    </form>
+
+    <footer class="disclaimer">
+      Esta herramienta no sustituye una consulta medica profesional, no emite diagnosticos y solo ofrece sugerencias orientativas. Cada persona es responsable del uso que haga de esta informacion y de buscar atencion medica cuando la necesite.
+    </footer>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/triage.js"></script>
+  <script>
+    const triageForm = document.getElementById("triageForm");
+    const intensidadInput = triageForm.elements.intensidad;
+    const intensidadValor = document.getElementById("intensidadValor");
+    const triageActual = StorageAPI.get("triageActual");
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get("modo") === "invitado") {
+      StorageAPI.set("usuario", {
+        nombre: "Invitado",
+        apellidos: "",
+        fechaNacimiento: "",
+        sexo: ""
+      });
+      StorageAPI.remove("expediente");
+    }
+
+    function toggleExclusive(groupName) {
+      triageForm.querySelectorAll(`input[name="${groupName}"]`).forEach((input) => {
+        input.addEventListener("change", () => {
+          const all = triageForm.querySelectorAll(`input[name="${groupName}"]`);
+          if (input.value === "Ninguno" && input.checked) {
+            all.forEach((item) => {
+              if (item !== input) item.checked = false;
+            });
+          }
+          if (input.value !== "Ninguno" && input.checked) {
+            const noneInput = triageForm.querySelector(`input[name="${groupName}"][value="Ninguno"]`);
+            if (noneInput) noneInput.checked = false;
+          }
+        });
+      });
+    }
+
+    function populateTriage() {
+      if (!triageActual) return;
+      Object.entries(triageActual).forEach(([key, value]) => {
+        const field = triageForm.elements[key];
+        if (!field) return;
+        if (field.type === "range" || field.type === "select-one") {
+          field.value = value;
+        }
+      });
+
+      ["signosAlarma", "signosAdicionales"].forEach((groupName) => {
+        const values = triageActual[groupName] || [];
+        triageForm.querySelectorAll(`input[name="${groupName}"]`).forEach((checkbox) => {
+          checkbox.checked = values.includes(checkbox.value);
+        });
+      });
+
+      intensidadValor.textContent = triageForm.elements.intensidad.value;
+      updateIntensityVisual();
+    }
+
+    function updateIntensityVisual() {
+      const value = Number(intensidadInput.value);
+      const percent = ((value - 1) / 9) * 100;
+      let color = "#3f95d8";
+      if (value >= 8) color = "#f28c28";
+      else if (value >= 6) color = "#f2b539";
+      else if (value >= 4) color = "#2f9e68";
+      intensidadInput.style.setProperty("--range-percent", `${percent}%`);
+      intensidadInput.style.setProperty("--range-color", color);
+      intensidadValor.style.color = color;
+    }
+
+    intensidadInput.addEventListener("input", () => {
+      intensidadValor.textContent = intensidadInput.value;
+      updateIntensityVisual();
+    });
+
+    triageForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = {
+        sintomaPrincipal: triageForm.elements.sintomaPrincipal.value,
+        inicio: triageForm.elements.inicio.value,
+        intensidad: Number(triageForm.elements.intensidad.value),
+        evolucion: triageForm.elements.evolucion.value,
+        funcionalidad: triageForm.elements.funcionalidad.value,
+        signosAlarma: Array.from(triageForm.querySelectorAll('input[name="signosAlarma"]:checked')).map((item) => item.value),
+        signosAdicionales: Array.from(triageForm.querySelectorAll('input[name="signosAdicionales"]:checked')).map((item) => item.value)
+      };
+
+      const normalizedData = {
+        ...data,
+        signosAlarma: data.signosAlarma.includes("Ninguno") ? ["Ninguno"] : data.signosAlarma,
+        signosAdicionales: data.signosAdicionales.includes("Ninguno") ? ["Ninguno"] : data.signosAdicionales
+      };
+
+      StorageAPI.set("triageActual", normalizedData);
+      const expediente = StorageAPI.get("expediente");
+      const resultado = TriageEngine.evaluate(normalizedData, expediente);
+      StorageAPI.set("resultadoTriage", resultado);
+      window.location.href = "resultado.html";
+    });
+
+    toggleExclusive("signosAlarma");
+    toggleExclusive("signosAdicionales");
+    populateTriage();
+    updateIntensityVisual();
+  </script>
+</body>
+</html>

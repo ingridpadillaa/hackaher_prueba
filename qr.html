@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Medico | TriageMX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="app-shell">
+  <main class="phone-frame">
+    <header class="topbar">
+      <a class="back-link" href="resultado.html">← Resultado</a>
+      <div class="topbar-actions">
+        <a class="back-link menu-link" href="index.html">Menu principal</a>
+        <span class="topbar-tag">QR medico</span>
+      </div>
+    </header>
+
+    <section class="page-header">
+      <p class="section-label">Paso 4</p>
+      <h1>Resumen listo para compartir</h1>
+      <p>El QR muestra un resumen legible y desde aqui tambien puedes descargar un PDF del reporte.</p>
+    </section>
+
+    <section class="card qr-card">
+      <div id="qrcode" class="qr-frame"></div>
+      <div class="action-stack">
+        <button id="downloadPdfButton" class="button button-primary" type="button">Descargar resumen en PDF</button>
+        <a class="button button-ghost" href="index.html">Ir al menu principal</a>
+      </div>
+      <div class="privacy-note">
+        En este MVP el QR contiene un resumen temporal para demostracion. En produccion, el QR funcionaria como llave de acceso segura y con expiracion.
+      </div>
+    </section>
+
+    <section class="card summary-card">
+      <div class="section-heading">
+        <h2>Resumen medico</h2>
+      </div>
+      <div id="qrResumen" class="summary-sheet"></div>
+    </section>
+
+    <footer class="disclaimer">
+      Esta herramienta no sustituye una consulta medica profesional, no emite diagnosticos y solo ofrece sugerencias orientativas. Cada persona es responsable del uso que haga de esta informacion y de buscar atencion medica cuando la necesite.
+    </footer>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/qr.js"></script>
+</body>
+</html>

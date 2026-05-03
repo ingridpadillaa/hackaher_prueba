@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso | TriageMX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="app-shell">
+  <main class="phone-frame">
+    <header class="topbar">
+      <a class="back-link" href="index.html">← Inicio</a>
+      <span class="topbar-tag" id="authTag">Acceso</span>
+    </header>
+
+    <section class="page-header">
+      <p class="section-label">Paso 1</p>
+      <h1 id="authTitle">Inicia sesion</h1>
+      <p id="authCopy">Ingresa tu usuario y contrasena para continuar con tu expediente medico.</p>
+    </section>
+
+    <form id="loginForm" class="card form-card">
+      <div class="field-grid">
+        <label class="field">
+          <span>Usuario</span>
+          <input type="text" name="loginUsuario" required placeholder="Ej. anaperez">
+        </label>
+        <label class="field">
+          <span>Contrasena</span>
+          <input type="password" name="loginPassword" required placeholder="Ingresa tu contrasena">
+        </label>
+      </div>
+      <div id="loginMessage" class="inline-message hidden"></div>
+      <button class="button button-primary button-block" type="submit">Entrar</button>
+      <button id="showCreateButton" class="button button-secondary button-block" type="button">No tengo cuenta, crear expediente</button>
+    </form>
+
+    <form id="registroForm" class="card form-card hidden">
+      <div class="field-grid">
+        <label class="field">
+          <span>Usuario</span>
+          <input type="text" name="username" required placeholder="Ej. anaperez">
+        </label>
+        <label class="field">
+          <span>Contrasena</span>
+          <input type="password" name="password" required placeholder="Crea una contrasena">
+        </label>
+        <label class="field">
+          <span>Nombre</span>
+          <input type="text" name="nombre" required placeholder="Ej. Ana">
+        </label>
+        <label class="field">
+          <span>Apellidos</span>
+          <input type="text" name="apellidos" required placeholder="Ej. Perez Lopez">
+        </label>
+        <label class="field">
+          <span>Fecha de nacimiento</span>
+          <input type="date" name="fechaNacimiento" required>
+        </label>
+        <label class="field">
+          <span>Sexo</span>
+          <select name="sexo" id="sexoSelect" required>
+            <option value="">Selecciona una opcion</option>
+            <option value="Mujer">Mujer</option>
+            <option value="Hombre">Hombre</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Peso (kg)</span>
+          <input type="number" name="peso" min="1" step="0.1" placeholder="Ej. 68">
+        </label>
+        <label class="field">
+          <span>Altura (cm)</span>
+          <input type="number" name="altura" min="1" step="0.1" placeholder="Ej. 165">
+        </label>
+        <label class="field">
+          <span>Tipo de sangre</span>
+          <select name="tipoSangre">
+            <option value="">Selecciona una opcion</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+            <option value="No lo se">No lo se</option>
+          </select>
+        </label>
+        <label class="field hidden" id="pregnancyField">
+          <span>Esta embarazada?</span>
+          <select name="embarazada" id="embarazadaSelect">
+            <option value="No">No</option>
+            <option value="Si">Si</option>
+          </select>
+        </label>
+        <label class="field hidden" id="semanasField">
+          <span>Semanas de gestacion</span>
+          <select name="semanasGestacion">
+            <option value="">Selecciona las semanas</option>
+            <option value="1-4">1 a 4</option>
+            <option value="5-8">5 a 8</option>
+            <option value="9-12">9 a 12</option>
+            <option value="13-16">13 a 16</option>
+            <option value="17-20">17 a 20</option>
+            <option value="21-24">21 a 24</option>
+            <option value="25-28">25 a 28</option>
+            <option value="29-32">29 a 32</option>
+            <option value="33-36">33 a 36</option>
+            <option value="37-40">37 a 40</option>
+            <option value="Mas de 40">Mas de 40</option>
+          </select>
+        </label>
+      </div>
+
+      <fieldset class="field-group">
+        <legend>Enfermedades cronicas</legend>
+        <div class="choice-grid">
+          <label class="choice-chip"><input type="checkbox" name="cronicas" value="Diabetes">Diabetes</label>
+          <label class="choice-chip"><input type="checkbox" name="cronicas" value="Hipertension">Hipertension</label>
+          <label class="choice-chip"><input type="checkbox" name="cronicas" value="Asma">Asma</label>
+          <label class="choice-chip"><input type="checkbox" name="cronicas" value="Enfermedad del corazon">Enfermedad del corazon</label>
+          <label class="choice-chip"><input type="checkbox" name="cronicas" value="Enfermedad renal">Enfermedad renal</label>
+          <label class="choice-chip"><input type="checkbox" name="cronicas" value="Ninguna">Ninguna</label>
+        </div>
+      </fieldset>
+
+      <div class="field-grid">
+        <label class="field full-width">
+          <span>Alergias</span>
+          <textarea name="alergias" rows="3" placeholder="Ej. Penicilina, polvo, mariscos"></textarea>
+        </label>
+        <label class="field full-width">
+          <span>Medicamentos actuales</span>
+          <textarea name="medicamentos" rows="3" placeholder="Ej. Metformina, losartan"></textarea>
+        </label>
+        <label class="field">
+          <span>Contacto de emergencia</span>
+          <input type="text" name="contactoEmergencia" placeholder="Ej. Maria Perez">
+        </label>
+        <label class="field">
+          <span>Telefono de emergencia</span>
+          <input type="tel" name="telefonoEmergencia" placeholder="Ej. 5512345678">
+        </label>
+      </div>
+
+      <div id="registerMessage" class="inline-message hidden"></div>
+      <button class="button button-primary button-block" type="submit">Comenzar triage</button>
+      <button id="showLoginButton" class="button button-ghost button-block" type="button">Ya tengo cuenta, iniciar sesion</button>
+    </form>
+
+    <footer class="disclaimer">
+      Esta herramienta no sustituye una consulta medica profesional, no emite diagnosticos y solo ofrece sugerencias orientativas. Cada persona es responsable del uso que haga de esta informacion y de buscar atencion medica cuando la necesite.
+    </footer>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const mode = params.get("modo") || "login";
+    const loginForm = document.getElementById("loginForm");
+    const form = document.getElementById("registroForm");
+    const sexoSelect = document.getElementById("sexoSelect");
+    const embarazadaSelect = document.getElementById("embarazadaSelect");
+    const pregnancyField = document.getElementById("pregnancyField");
+    const semanasField = document.getElementById("semanasField");
+    const semanasInput = form.elements.semanasGestacion;
+    const authTitle = document.getElementById("authTitle");
+    const authCopy = document.getElementById("authCopy");
+    const authTag = document.getElementById("authTag");
+    const loginMessage = document.getElementById("loginMessage");
+    const registerMessage = document.getElementById("registerMessage");
+
+    function syncPregnancyField() {
+      const isWoman = sexoSelect.value === "Mujer";
+      pregnancyField.classList.toggle("hidden", !isWoman);
+
+      if (!isWoman) {
+        embarazadaSelect.value = "No";
+      }
+
+      const showWeeks = isWoman && embarazadaSelect.value === "Si";
+      semanasField.classList.toggle("hidden", !showWeeks);
+      semanasInput.required = showWeeks;
+      if (!showWeeks) semanasInput.value = "";
+    }
+
+    function resetRegistrationForm() {
+      form.reset();
+      form.querySelectorAll('input[name="cronicas"]').forEach((checkbox) => {
+        checkbox.checked = false;
+      });
+      sexoSelect.value = "";
+      embarazadaSelect.value = "No";
+      syncPregnancyField();
+      registerMessage.classList.add("hidden");
+    }
+
+    function showMode(nextMode) {
+      const isLogin = nextMode === "login";
+      loginForm.classList.toggle("hidden", !isLogin);
+      form.classList.toggle("hidden", isLogin);
+      authTag.textContent = isLogin ? "Acceso" : "Expediente";
+      authTitle.textContent = isLogin ? "Inicia sesion" : "Crea tu expediente";
+      authCopy.textContent = isLogin
+        ? "Ingresa tu usuario y contrasena para continuar con tu expediente medico."
+        : "Llena tus datos basicos para crear tu cuenta y guardar tu expediente medico en este dispositivo.";
+      loginMessage.classList.add("hidden");
+      if (!isLogin) {
+        resetRegistrationForm();
+      }
+      window.history.replaceState({}, "", `registro.html?modo=${isLogin ? "login" : "crear"}`);
+    }
+
+    document.getElementById("showCreateButton").addEventListener("click", () => showMode("crear"));
+    document.getElementById("showLoginButton").addEventListener("click", () => showMode("login"));
+
+    loginForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const savedCuenta = StorageAPI.get("cuenta");
+      const formData = new FormData(loginForm);
+      const username = (formData.get("loginUsuario") || "").trim();
+      const password = (formData.get("loginPassword") || "").trim();
+
+      if (!savedCuenta) {
+        loginMessage.textContent = "Todavia no hay una cuenta guardada en este dispositivo. Puedes crear tu expediente.";
+        loginMessage.classList.remove("hidden");
+        return;
+      }
+
+      if (savedCuenta.username === username && savedCuenta.password === password) {
+        window.location.href = "formulario.html";
+        return;
+      }
+
+      loginMessage.textContent = "Usuario o contrasena incorrectos.";
+      loginMessage.classList.remove("hidden");
+    });
+
+    form.addEventListener("change", (event) => {
+      if (event.target.name === "cronicas" && event.target.value === "Ninguna" && event.target.checked) {
+        form.querySelectorAll('input[name="cronicas"]').forEach((checkbox) => {
+          if (checkbox.value !== "Ninguna") checkbox.checked = false;
+        });
+      }
+
+      if (event.target.name === "cronicas" && event.target.value !== "Ninguna" && event.target.checked) {
+        const noneOption = form.querySelector('input[name="cronicas"][value="Ninguna"]');
+        noneOption.checked = false;
+      }
+
+      if (event.target.name === "embarazada" || event.target.name === "sexo") {
+        syncPregnancyField();
+      }
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const formData = new FormData(form);
+      const cronicas = Array.from(form.querySelectorAll('input[name="cronicas"]:checked')).map((item) => item.value);
+      const cleanCronicas = cronicas.includes("Ninguna") ? ["Ninguna"] : cronicas;
+
+      const data = {
+        username: formData.get("username")?.trim() || "",
+        password: formData.get("password")?.trim() || "",
+        nombre: formData.get("nombre")?.trim() || "",
+        apellidos: formData.get("apellidos")?.trim() || "",
+        fechaNacimiento: formData.get("fechaNacimiento") || "",
+        sexo: formData.get("sexo") || "",
+        peso: formData.get("peso") || "",
+        altura: formData.get("altura") || "",
+        tipoSangre: formData.get("tipoSangre")?.trim() || "",
+        embarazada: formData.get("sexo") === "Mujer" ? (formData.get("embarazada") || "No") : "No",
+        semanasGestacion: formData.get("sexo") === "Mujer" ? (formData.get("semanasGestacion") || "") : "",
+        cronicas: cleanCronicas,
+        alergias: formData.get("alergias")?.trim() || "",
+        medicamentos: formData.get("medicamentos")?.trim() || "",
+        contactoEmergencia: formData.get("contactoEmergencia")?.trim() || "",
+        telefonoEmergencia: formData.get("telefonoEmergencia")?.trim() || ""
+      };
+
+      if (!data.username || !data.password) {
+        registerMessage.textContent = "Necesitas crear usuario y contrasena para guardar el expediente.";
+        registerMessage.classList.remove("hidden");
+        return;
+      }
+
+      StorageAPI.set("cuenta", {
+        username: data.username,
+        password: data.password
+      });
+      StorageAPI.set("usuario", {
+        nombre: data.nombre,
+        apellidos: data.apellidos,
+        fechaNacimiento: data.fechaNacimiento,
+        sexo: data.sexo
+      });
+      StorageAPI.set("expediente", data);
+      window.location.href = "formulario.html";
+    });
+
+    syncPregnancyField();
+    showMode(mode === "crear" ? "crear" : "login");
+  </script>
+</body>
+</html>
